@@ -1,0 +1,8 @@
+[org 0x0100]
+
+mov ax, 50
+mov bx, 30
+sub ax, bx
+
+mov ax, 0x4c00
+int 0x21

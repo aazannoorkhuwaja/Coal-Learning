@@ -1,0 +1,51 @@
+     1                                  [org 0x0100]
+     2                                  
+     3 00000000 E91800                  jmp start
+     4 00000003 0A0014001E00280032-     store: dw 10,20,30,40,50,60
+     5 0000000C 003C00             
+     6 0000000F 000000000000000000-     reversed_Shift: dw 0,0,0,0,0,0
+     7 00000018 000000             
+     8                                  
+     9                                  start:
+    10 0000001B BB[0300]                mov bx,store
+    11 0000001E BE0000                  mov si,0
+    12 00000021 8B00                    mov ax,[bx+si]
+    13 00000023 BF0A00                  mov di,10
+    14 00000026 8B11                    mov dx, [bx+di]
+    15 00000028 B90300                  mov cx,3
+    16                                  loop1:
+    17                                  ;shifting left here si 2 means before swaping 3rd element it will do SHL
+    18 0000002B 81FE0200                    cmp si,2
+    19 0000002F 7400                        jz shift_left
+    20                                      shift_left:
+    21 00000031 D1E0                        SHL ax,1
+    22                                          ;shifting arthimatic right si 4 means before swaping it will do SAR
+    23 00000033 81FE0400                        cmp si,4
+    24 00000037 7400                            jz a_s_r
+    25                                          a_s_r:
+    26 00000039 C1F802                          SAR ax,2
+    27                                  ;swaping
+    28 0000003C 8901                    mov [bx+di],ax
+    29 0000003E 81C70200                add di,2
+    30 00000042 8910                    mov [bx+si],dx
+    31 00000044 81C60200                add si,2
+    32 00000048 E2E1                    loop loop1
+    33                                  
+    34                                  ;move elements to reversed_shift label
+    35 0000004A B90600                  mov cx,6
+    36 0000004D BB0000                  mov bx,0
+    37                                  loop2:
+    38 00000050 8B87[0300]              mov ax,[store+bx]
+    39 00000054 8987[0F00]              mov [reversed_Shift+bx],ax
+    40 00000058 81C30200                add bx,2
+    41 0000005C E2F2                    loop loop2
+    42                                  
+    43 0000005E B8004C                  mov ax,0x4c00
+    44 00000061 CD21                    int 0x21
+    45                                  
+    46                                  
+    47                                  
+    48                                  
+    49                                  
+    50                                  
+    51                                  

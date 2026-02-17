@@ -1,0 +1,9 @@
+     1                                  [org 0x0100]
+     2                                  
+     3 00000000 B8004C                  mov ax, 0x4c00
+     4 00000003 CD21                    int 0x21
+     5                                  
+     6 00000005 64                      score:      db 100         ; 1 byte
+     7 00000006 0025                    population: dw 2500h       ; 2 bytes 
+     8 00000008 46                      initial:    db 'F'         ; 1 byte
+     9 00000009 0A141E28                numbers:    db 10,20,30,40 ; 4 bytes
